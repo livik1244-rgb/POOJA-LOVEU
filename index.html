@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday in Advance, Khushi!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -244,7 +244,7 @@
       letter-spacing: 0.8px;
     }
 
-    /* Clean Photo Swipe Frame (Original appearance, no heavy glow) */
+    /* Clean Photo Swipe Frame */
     .photo-stage {
       display: none;
       position: relative;
@@ -308,7 +308,7 @@
       height: 30px;
       border-radius: 50%;
       border: none;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.48);
       color: #ffffff;
       font-size: 16px;
       cursor: pointer;
@@ -463,6 +463,10 @@
   </div>
 
   <script>
+    // ===== CHORUS TIMING (Seconds mein — slowed/edit ho toh bas ye 2 number badalna) =====
+    const SONG_START = 38; // "I would never fall in love again until I found her..."
+    const SONG_END = 70;   // "...I found you"
+
     // 1. Live Countdown to 25 December
     function getTargetDate() {
       const now = new Date();
@@ -490,7 +494,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 2. Auto-detect & Swipe Photos (1 to 15: .jpg / .jpeg / .png / .webp / .JPG)
+    // 2. Smart Auto-Detect & Swipe Photos (1 to 15, stops after 2 consecutive misses)
     const photoStage = document.getElementById('photoStage');
     const photoTrack = document.getElementById('photoTrack');
     const photoCounter = document.getElementById('photoCounter');
@@ -511,7 +515,7 @@
     }
 
     async function findPhotoForIndex(num) {
-      const exts = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+      const exts = ['jpg', 'png', 'jpeg', 'webp', 'JPG', 'PNG'];
       for (const ext of exts) {
         const found = await testImage(`${num}.${ext}`);
         if (found) return found;
@@ -520,12 +524,17 @@
     }
 
     async function loadPhotos() {
-      const checks = [];
+      let misses = 0;
       for (let i = 1; i <= 15; i++) {
-        checks.push(findPhotoForIndex(i));
+        const found = await findPhotoForIndex(i);
+        if (found) {
+          photoUrls.push(found);
+          misses = 0;
+        } else {
+          misses++;
+          if (misses >= 2) break; // Stop probing extra numbers if no more photos exist
+        }
       }
-      const results = await Promise.all(checks);
-      photoUrls = results.filter(Boolean);
 
       if (photoUrls.length === 0) return;
 
@@ -576,7 +585,6 @@
       resetAutoSwipe();
     });
 
-    // Touch swipe support on photo card
     let touchStartX = 0;
     photoStage.addEventListener('touchstart', (e) => {
       touchStartX = e.touches[0].clientX;
@@ -606,6 +614,7 @@
       { family: "'Playfair Display', serif", name: 'Playfair Classic', color: '#ffd6a5' }
     ];
     let currentFont = 0;
+    let fontInterval = null;
     const wishHeading = document.getElementById('wishHeading');
     const fontLabel = document.getElementById('fontLabel');
 
@@ -625,14 +634,35 @@
       applyFont(currentFont);
     }
 
-    // 4. Audio: Plays 'song.mp3' ("Until I Found You"), with fallback tune
+    // 4. Audio Engine: Viral Chorus Loop of 'song.mp3' + Clean Fallback
     const bgSong = document.getElementById('bgSong');
     bgSong.volume = 0.85;
+
+    let songFailed = false;
     let usingRealSong = false;
     let audioCtx = null;
     let soundOn = true;
     let melodyTimer = null;
     let noteIndex = 0;
+
+    bgSong.addEventListener('error', () => {
+      songFailed = true;
+      usingRealSong = false;
+    });
+
+    function keepInChorus() {
+      if (bgSong.seeking || !bgSong.duration) return;
+      // Agar song already chhota clip (<= 38s) hai toh pura loop hone do
+      if (bgSong.duration <= SONG_START + 2) return;
+      const end = Math.min(SONG_END, bgSong.duration - 0.3);
+      if (bgSong.currentTime < SONG_START - 0.5 || bgSong.currentTime >= end) {
+        bgSong.currentTime = SONG_START;
+      }
+    }
+
+    bgSong.addEventListener('loadedmetadata', keepInChorus);
+    bgSong.addEventListener('play', keepInChorus);
+    bgSong.addEventListener('timeupdate', keepInChorus);
 
     const fallbackMelody = [
       [349.23, 320], [392.00, 320], [466.16, 480], [466.16, 320], [523.25, 480], [466.16, 320], [440.00, 320], [392.00, 320], [349.23, 620],
@@ -646,7 +676,9 @@
         const AC = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AC();
       }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (soundOn && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
     }
 
     function playFallbackNote(freq, durationMs) {
@@ -662,7 +694,7 @@
       osc2.frequency.setValueAtTime(freq / 2, now);
 
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.13, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.12, now + 0.04);
       gain.gain.exponentialRampToValueAtTime(0.001, now + durationMs / 1000);
 
       osc.connect(gain);
@@ -676,6 +708,7 @@
     }
 
     function loopFallbackMelody() {
+      clearTimeout(melodyTimer);
       if (!soundOn || usingRealSong) return;
       const [freq, dur] = fallbackMelody[noteIndex];
       playFallbackNote(freq, dur);
@@ -684,11 +717,21 @@
     }
 
     function startMusic() {
+      if (!soundOn) return;
+      if (songFailed) {
+        usingRealSong = false;
+        loopFallbackMelody();
+        return;
+      }
+      if (bgSong.duration && bgSong.duration > SONG_START + 2 && bgSong.currentTime < SONG_START) {
+        bgSong.currentTime = SONG_START;
+      }
       const playPromise = bgSong.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
           usingRealSong = true;
           clearTimeout(melodyTimer);
+          keepInChorus();
         }).catch(() => {
           usingRealSong = false;
           loopFallbackMelody();
@@ -700,9 +743,9 @@
     }
 
     function playCrackerPop() {
-      if (!soundOn || !audioCtx) return;
+      if (!soundOn || !audioCtx || audioCtx.state !== 'running') return;
       const now = audioCtx.currentTime;
-      const bufferSize = audioCtx.sampleRate * 0.2;
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.18);
       const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
@@ -716,8 +759,8 @@
       filter.frequency.setValueAtTime(550 + Math.random() * 650, now);
 
       const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.1, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
 
       noise.connect(filter);
       filter.connect(gain);
@@ -725,15 +768,22 @@
       noise.start(now);
     }
 
-    // 5. Fireworks, Anaar & Confetti Canvas Engine
+    // 5. Crisp DPR-Scaled Fireworks, Anaar & Confetti Canvas Engine
     const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
-    let W = (canvas.width = window.innerWidth);
-    let H = (canvas.height = window.innerHeight);
-    window.addEventListener('resize', () => {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    });
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
     const colors = ['#ff3cac', '#ffd166', '#06d6a0', '#118ab2', '#ff70a6', '#7bf1a8', '#fff07c', '#c77dff', '#ff9f1c'];
     const rockets = [];
@@ -884,7 +934,8 @@
       document.getElementById('celebrationUI').classList.add('visible');
 
       applyFont(0);
-      setInterval(nextFont, 2600);
+      clearInterval(fontInterval);
+      fontInterval = setInterval(nextFont, 2600);
       spawnConfetti(55);
 
       for (let i = 0; i < 5; i++) {
@@ -921,15 +972,15 @@
       soundOn = !soundOn;
       e.target.textContent = soundOn ? '🔊 Until I Found You' : '🔇 Sound: OFF';
       clearTimeout(melodyTimer);
+
       if (soundOn) {
         initAudio();
-        if (usingRealSong) {
-          bgSong.play().catch(() => {});
-        } else {
-          startMusic();
-        }
+        startMusic();
       } else {
         bgSong.pause();
+        if (audioCtx && audioCtx.state === 'running') {
+          audioCtx.suspend();
+        }
       }
     });
 
