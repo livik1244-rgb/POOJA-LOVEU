@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday in Advance, Khushi!</title>
+  <title>Surprise for Khushi!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bangers&family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@700&family=Fredoka:wght@600&family=Lobster&family=Monoton&family=Pacifico&family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@400;600;700&family=Righteous&display=swap" rel="stylesheet" />
@@ -20,7 +20,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at top, #1d1145 0%, #0d0724 55%, #05020d 100%);
+      background: #0d0724;
       color: #ffffff;
       font-family: 'Poppins', sans-serif;
     }
@@ -34,121 +34,158 @@
       pointer-events: auto;
     }
 
-    /* Intro Screen */
-    #introScreen {
+    /* ===== SCREEN 1: SURPRISE AWAITING (CAT) ===== */
+    #screen1 {
       position: fixed;
       inset: 0;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       text-align: center;
-      background: radial-gradient(circle at 50% 25%, rgba(118, 43, 226, 0.28), rgba(8, 4, 22, 0.92));
-      backdrop-filter: blur(4px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      background: radial-gradient(circle at center, #ffffff 38%, #ffe3ec 78%, #ffd1e0 100%);
+      color: #222222;
+      cursor: pointer;
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    #introScreen.hidden {
+    #screen1.hidden {
       opacity: 0;
-      transform: scale(1.08);
+      transform: scale(1.06);
       pointer-events: none;
     }
 
-    .badge {
-      display: inline-flex;
+    .intro-timer {
+      position: absolute;
+      top: 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(196, 17, 47, 0.1);
+      border: 1px solid rgba(196, 17, 47, 0.25);
+      color: #b5122d;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-media {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 7px 16px;
+      justify-content: center;
+    }
+
+    .intro-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: none;
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+
+    .intro-img.loaded {
+      display: block;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.015); }
+    }
+
+    .tap-pill {
+      margin-top: 18px;
+      padding: 11px 26px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 215, 102, 0.45);
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 11px;
-      letter-spacing: 2px;
-      font-weight: 600;
-      color: #ffd97d;
-      margin-bottom: 18px;
-    }
-
-    .intro-title {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: clamp(2.4rem, 10vw, 3.8rem);
-      background: linear-gradient(90deg, #ffe29f, #ffa99f, #ff719a);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
-    }
-
-    .intro-sub {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 24px;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(64px, 76px));
-      gap: 10px;
-      margin-bottom: 30px;
-    }
-
-    .time-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 12px 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-
-    .time-num {
-      font-size: 24px;
-      font-weight: 700;
-      color: #ffd97d;
-      line-height: 1.1;
-    }
-
-    .time-label {
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: rgba(255, 255, 255, 0.7);
-      margin-top: 4px;
-    }
-
-    .gift-wrap {
-      font-size: 74px;
-      cursor: pointer;
-      animation: bounceGift 1.7s infinite ease-in-out;
-      filter: drop-shadow(0 0 22px rgba(255, 79, 173, 0.6));
-      margin-bottom: 18px;
-    }
-
-    @keyframes bounceGift {
-      0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
-      50% { transform: translateY(-12px) rotate(3deg) scale(1.07); }
-    }
-
-    .open-btn {
       border: none;
-      outline: none;
-      padding: 14px 30px;
-      border-radius: 999px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
+      background: #c4112f;
       color: #ffffff;
-      background: linear-gradient(90deg, #ff3cac, #ff7eb3, #ffb347);
-      box-shadow: 0 0 24px rgba(255, 60, 172, 0.6);
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(196, 17, 47, 0.35);
       cursor: pointer;
-      transition: transform 0.2s ease;
+      animation: pulseBtn 1.5s infinite;
     }
 
-    .open-btn:active {
-      transform: scale(0.95);
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
-    /* Main Celebration UI */
+    .fallback-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px;
+    }
+
+    .fallback-box h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .fallback-emoji {
+      font-size: 86px;
+      animation: gentleFloat 2s infinite;
+    }
+
+    /* ===== SCREEN 2: HEART GIFT BOX (GREEN GINGHAM) ===== */
+    #screen2 {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      /* Matches the pastel green gingham background seamlessly on phones */
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(90deg, rgba(169, 206, 140, 0.42) 50%, transparent 50%),
+        linear-gradient(rgba(169, 206, 140, 0.42) 50%, transparent 50%);
+      background-size: 46px 46px;
+      color: #e6397b;
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #screen2.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #screen2.hidden {
+      opacity: 0;
+      transform: scale(1.1);
+      pointer-events: none;
+    }
+
+    .heart-hint {
+      margin-top: 16px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      background: linear-gradient(90deg, #ff4d8d, #ff7eb3);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(255, 77, 141, 0.4);
+      cursor: pointer;
+      animation: pulseBtn 1.5s infinite;
+    }
+
+    /* ===== SCREEN 3: MAIN CELEBRATION UI ===== */
     #celebrationUI {
       position: fixed;
       inset: 0;
@@ -244,7 +281,7 @@
       letter-spacing: 0.8px;
     }
 
-    /* Clean Photo Swipe Frame */
+    /* Clean Photo Swipe Frame (Appears automatically once 1..15 are uploaded) */
     .photo-stage {
       display: none;
       position: relative;
@@ -320,7 +357,7 @@
     .nav-arrow.prev { left: 8px; }
     .nav-arrow.next { right: 8px; }
 
-    /* Compact Interactive Cake */
+    /* Interactive Cake */
     .cake-box {
       margin-top: 4px;
       pointer-events: auto;
@@ -396,24 +433,32 @@
   <!-- Original Song File ('song.mp3' in same GitHub repo) -->
   <audio id="bgSong" src="song.mp3" loop preload="auto" playsinline></audio>
 
-  <!-- Intro Gift Overlay -->
-  <div id="introScreen">
-    <div class="badge">✨ 25 DECEMBER • ADVANCE CELEBRATION</div>
-    <h1 class="intro-title">For Khushi ✨</h1>
-    <p class="intro-sub">Ek chhota sa surprise hai... tap karke open karo!</p>
-
-    <div class="countdown">
-      <div class="time-box"><div class="time-num" id="cdDays">00</div><div class="time-label">DAYS</div></div>
-      <div class="time-box"><div class="time-num" id="cdHours">00</div><div class="time-label">HOURS</div></div>
-      <div class="time-box"><div class="time-num" id="cdMins">00</div><div class="time-label">MINS</div></div>
-      <div class="time-box"><div class="time-num" id="cdSecs">00</div><div class="time-label">SECS</div></div>
+  <!-- SCREEN 1: SURPRISE AWAITING (Cat Image -> upload as intro1.jpg) -->
+  <div id="screen1">
+    <div class="intro-timer" id="introTimer">✨ 25 Dec Special for Khushi</div>
+    <div class="intro-media">
+      <img id="intro1Img" class="intro-img" alt="Surprise Awaiting" />
+      <div id="intro1Fallback" class="fallback-box">
+        <h2>SURPRISE AWAITING</h2>
+        <div class="fallback-emoji">🐱🎀</div>
+      </div>
     </div>
-
-    <div class="gift-wrap" id="giftIcon">🎁</div>
-    <button class="open-btn" id="openBtn">Tap to Open &amp; Play Song 🎆</button>
+    <button class="tap-pill" id="screen1Btn">Tap to Open Surprise 👆</button>
   </div>
 
-  <!-- Main Celebration View -->
+  <!-- SCREEN 2: CLICK ON ITEMS TO OPEN (Heart Box -> upload as intro2.jpg) -->
+  <div id="screen2">
+    <div class="intro-media">
+      <img id="intro2Img" class="intro-img" alt="Click on items to open" />
+      <div id="intro2Fallback" class="fallback-box">
+        <h2 style="color:#e6397b;">click on items to open</h2>
+        <div class="fallback-emoji">💝</div>
+      </div>
+    </div>
+    <button class="heart-hint" id="screen2Btn">Tap the Heart Gift Box 💝</button>
+  </div>
+
+  <!-- SCREEN 3: MAIN CELEBRATION -->
   <div id="celebrationUI">
     <div class="top-bar">
       <div class="pill-btn" id="miniTimer">🎂 25 Dec Special</div>
@@ -484,17 +529,47 @@
       const m = Math.floor((diff / (1000 * 60)) % 60);
       const s = Math.floor((diff / 1000) % 60);
       const pad = (n) => String(n).padStart(2, '0');
-      document.getElementById('cdDays').textContent = pad(d);
-      document.getElementById('cdHours').textContent = pad(h);
-      document.getElementById('cdMins').textContent = pad(m);
-      document.getElementById('cdSecs').textContent = pad(s);
-      document.getElementById('miniTimer').textContent =
-        diff === 0 ? '🎉 Happy Birthday Khushi!' : `⏳ ${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+      const text = diff === 0 ? '🎉 Happy Birthday Khushi!' : `⏳ ${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+      document.getElementById('miniTimer').textContent = text;
+      document.getElementById('introTimer').textContent =
+        diff === 0 ? '🎉 Happy Birthday Khushi!' : `✨ 25 Dec Special • ${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 2. Smart Auto-Detect & Swipe Photos (1 to 15, stops after 2 consecutive misses)
+    // 2. Helper to Load Intro Images (intro1 & intro2) & Gallery Photos (1 to 15)
+    function testImage(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function findImageByName(baseName) {
+      const exts = ['jpg', 'png', 'jpeg', 'webp', 'JPG', 'PNG'];
+      for (const ext of exts) {
+        const found = await testImage(`${baseName}.${ext}`);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    async function loadIntroImage(baseName, imgId, fallbackId) {
+      const found = await findImageByName(baseName);
+      if (found) {
+        const imgEl = document.getElementById(imgId);
+        imgEl.src = found;
+        imgEl.classList.add('loaded');
+        document.getElementById(fallbackId).style.display = 'none';
+      }
+    }
+
+    loadIntroImage('intro1', 'intro1Img', 'intro1Fallback');
+    loadIntroImage('intro2', 'intro2Img', 'intro2Fallback');
+
+    // Auto-detect Gallery Photos (1 to 15, stops after 2 misses)
     const photoStage = document.getElementById('photoStage');
     const photoTrack = document.getElementById('photoTrack');
     const photoCounter = document.getElementById('photoCounter');
@@ -505,34 +580,16 @@
     let currentSlide = 0;
     let swipeInterval = null;
 
-    function testImage(url) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(url);
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
-    }
-
-    async function findPhotoForIndex(num) {
-      const exts = ['jpg', 'png', 'jpeg', 'webp', 'JPG', 'PNG'];
-      for (const ext of exts) {
-        const found = await testImage(`${num}.${ext}`);
-        if (found) return found;
-      }
-      return null;
-    }
-
     async function loadPhotos() {
       let misses = 0;
       for (let i = 1; i <= 15; i++) {
-        const found = await findPhotoForIndex(i);
+        const found = await findImageByName(String(i));
         if (found) {
           photoUrls.push(found);
           misses = 0;
         } else {
           misses++;
-          if (misses >= 2) break; // Stop probing extra numbers if no more photos exist
+          if (misses >= 2) break;
         }
       }
 
@@ -652,7 +709,6 @@
 
     function keepInChorus() {
       if (bgSong.seeking || !bgSong.duration) return;
-      // Agar song already chhota clip (<= 38s) hai toh pura loop hone do
       if (bgSong.duration <= SONG_START + 2) return;
       const end = Math.min(SONG_END, bgSong.duration - 0.3);
       if (bgSong.currentTime < SONG_START - 0.5 || bgSong.currentTime >= end) {
@@ -679,6 +735,22 @@
       if (soundOn && audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
+    }
+
+    function playClickChime() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.24);
     }
 
     function playFallbackNote(freq, durationMs) {
@@ -858,16 +930,14 @@
     let frame = 0;
     function animate() {
       requestAnimationFrame(animate);
+      if (!started) return;
+
       ctx.fillStyle = 'rgba(7, 4, 20, 0.22)';
       ctx.fillRect(0, 0, W, H);
 
       frame++;
-      if (started) {
-        if (frame % 36 === 0) launchRocket();
-        if (frame % 4 === 0) spawnAnaarSparks();
-      } else {
-        if (frame % 75 === 0) launchRocket();
-      }
+      if (frame % 36 === 0) launchRocket();
+      if (frame % 4 === 0) spawnAnaarSparks();
 
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
@@ -881,7 +951,7 @@
         ctx.fill();
 
         if (r.vy >= 0 || r.y <= r.ty) {
-          explode(r.x, r.y, r.color, started ? 72 : 34);
+          explode(r.x, r.y, r.color, 72);
           rockets.splice(i, 1);
         }
       }
@@ -923,15 +993,34 @@
     }
     animate();
 
-    // 6. Interactions
+    // 6. Step-by-Step Screen Transitions
+    const screen1 = document.getElementById('screen1');
+    const screen2 = document.getElementById('screen2');
+    let step = 1;
+
+    function goToHeartScreen() {
+      if (step !== 1) return;
+      step = 2;
+      initAudio();
+      playClickChime();
+      screen1.classList.add('hidden');
+      screen2.classList.add('active');
+    }
+
     function startCelebration() {
-      if (started) return;
+      if (step !== 2 || started) return;
+      step = 3;
       started = true;
       initAudio();
       startMusic();
 
-      document.getElementById('introScreen').classList.add('hidden');
+      screen2.classList.remove('active');
+      screen2.classList.add('hidden');
       document.getElementById('celebrationUI').classList.add('visible');
+
+      // Initial deep night sky background for canvas
+      ctx.fillStyle = '#070414';
+      ctx.fillRect(0, 0, W, H);
 
       applyFont(0);
       clearInterval(fontInterval);
@@ -943,8 +1032,8 @@
       }
     }
 
-    document.getElementById('openBtn').addEventListener('click', startCelebration);
-    document.getElementById('giftIcon').addEventListener('click', startCelebration);
+    screen1.addEventListener('click', goToHeartScreen);
+    screen2.addEventListener('click', startCelebration);
 
     canvas.addEventListener('pointerdown', (e) => {
       if (!started) return;
