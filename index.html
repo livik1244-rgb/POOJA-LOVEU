@@ -3,1088 +3,1102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surprise for Khushi!</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bangers&family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@700&family=Fredoka:wght@600&family=Lobster&family=Monoton&family=Pacifico&family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@400;600;700&family=Righteous&display=swap" rel="stylesheet" />
+  <title>Surprise Awaiting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #0d0724;
-      color: #ffffff;
-      font-family: 'Poppins', sans-serif;
+    :root {
+      --pink-main: #f48fb1;
+      --pink-dark: #d85a7f;
+      --pink-soft: #fde8ef;
+      --cream: #fffaf5;
+      --sage: #dce7d5;
+      --text-dark: #4a353b;
     }
 
-    canvas#fxCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: auto;
-    }
-
-    /* ===== SCREEN 1: SURPRISE AWAITING (CAT) ===== */
-    #screen1 {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      background: radial-gradient(circle at center, #ffffff 38%, #ffe3ec 78%, #ffd1e0 100%);
-      color: #222222;
-      cursor: pointer;
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    #screen1.hidden {
-      opacity: 0;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
-
-    .intro-timer {
-      position: absolute;
-      top: 18px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(196, 17, 47, 0.1);
-      border: 1px solid rgba(196, 17, 47, 0.25);
-      color: #b5122d;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .intro-media {
-      width: 100%;
-      max-width: 560px;
-      display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    .intro-img {
-      width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
+    /* Screen Wrapper */
+    .screen {
       display: none;
-      animation: gentleFloat 2.4s ease-in-out infinite;
-    }
-
-    .intro-img.loaded {
-      display: block;
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-6px) scale(1.015); }
-    }
-
-    .tap-pill {
-      margin-top: 18px;
-      padding: 11px 26px;
-      border-radius: 999px;
-      border: none;
-      background: #c4112f;
-      color: #ffffff;
-      font-family: 'Poppins', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 8px 22px rgba(196, 17, 47, 0.35);
-      cursor: pointer;
-      animation: pulseBtn 1.5s infinite;
-    }
-
-    @keyframes pulseBtn {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    .fallback-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 24px;
-    }
-
-    .fallback-box h2 {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-    }
-
-    .fallback-emoji {
-      font-size: 86px;
-      animation: gentleFloat 2s infinite;
-    }
-
-    /* ===== SCREEN 2: HEART GIFT BOX (GREEN GINGHAM) ===== */
-    #screen2 {
-      position: fixed;
-      inset: 0;
-      z-index: 15;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      /* Matches the pastel green gingham background seamlessly on phones */
-      background-color: #ffffff;
-      background-image:
-        linear-gradient(90deg, rgba(169, 206, 140, 0.42) 50%, transparent 50%),
-        linear-gradient(rgba(169, 206, 140, 0.42) 50%, transparent 50%);
-      background-size: 46px 46px;
-      color: #e6397b;
-      opacity: 0;
-      pointer-events: none;
-      cursor: pointer;
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    #screen2.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #screen2.hidden {
-      opacity: 0;
-      transform: scale(1.1);
-      pointer-events: none;
-    }
-
-    .heart-hint {
-      margin-top: 16px;
-      padding: 10px 24px;
-      border-radius: 999px;
-      border: 2px solid #ffffff;
-      background: linear-gradient(90deg, #ff4d8d, #ff7eb3);
-      color: #ffffff;
-      font-family: 'Poppins', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 8px 22px rgba(255, 77, 141, 0.4);
-      cursor: pointer;
-      animation: pulseBtn 1.5s infinite;
-    }
-
-    /* ===== SCREEN 3: MAIN CELEBRATION UI ===== */
-    #celebrationUI {
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 14px 18px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-    }
-
-    #celebrationUI.visible {
-      opacity: 1;
-    }
-
-    .top-bar {
       width: 100%;
-      max-width: 560px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: auto;
-    }
-
-    .pill-btn {
-      background: rgba(15, 10, 35, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-    }
-
-    .center-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      width: 100%;
-      max-width: 460px;
-      margin: auto 0;
-      gap: 6px;
-    }
-
-    .date-tag {
-      font-size: 11px;
-      letter-spacing: 2.2px;
-      color: #ffd97d;
-      text-transform: uppercase;
-      text-shadow: 0 0 10px rgba(255, 217, 125, 0.6);
-    }
-
-    #wishHeading {
-      font-size: clamp(1.55rem, 6.5vw, 2.8rem);
-      line-height: 1.18;
-      padding: 2px 8px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-      text-shadow: 0 0 18px rgba(255, 79, 173, 0.7), 0 0 34px rgba(255, 180, 71, 0.35);
-    }
-
-    #wishHeading.swap {
-      opacity: 0;
-      transform: scale(0.93);
-    }
-
-    .khushi-name {
-      display: block;
-      font-size: clamp(2.2rem, 9.5vw, 3.8rem);
-      margin-top: 2px;
-      background: linear-gradient(90deg, #fff07c, #ff85a1, #7bf1a8, #70d6ff);
-      background-size: 250% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shine 4s linear infinite;
-    }
-
-    @keyframes shine {
-      to { background-position: 250% center; }
-    }
-
-    .font-chip {
-      font-size: 10px;
-      padding: 3px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.8);
-      letter-spacing: 0.8px;
-    }
-
-    /* Clean Photo Swipe Frame (Appears automatically once 1..15 are uploaded) */
-    .photo-stage {
-      display: none;
+      min-height: 100vh;
+      padding: 24px 16px;
       position: relative;
-      width: min(78vw, 270px);
-      height: min(37vh, 300px);
-      margin-top: 6px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: rgba(12, 8, 28, 0.72);
-      border: 2px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-      pointer-events: auto;
-      touch-action: pan-y;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.45s ease;
     }
 
-    .photo-stage.has-photos {
-      display: block;
-    }
-
-    .photo-track {
+    .screen.active {
       display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .photo-slide {
-      min-width: 100%;
-      height: 100%;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ---------------- SCREEN 1: LANDING ---------------- */
+    #screen-landing {
+      background: #faf6f2;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .landing-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      letter-spacing: 3px;
+      color: #2f2629;
+      font-weight: 700;
+    }
+
+    .cat-wrap {
+      width: 220px;
+      height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0c081c;
+      animation: floatCat 3s ease-in-out infinite;
     }
 
-    .photo-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+    @keyframes floatCat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
 
-    .photo-counter {
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      background: rgba(0, 0, 0, 0.55);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      backdrop-filter: blur(4px);
-    }
-
-    .nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+    .surprise-btn {
+      background: linear-gradient(135deg, #f79bb4, #e56b8e);
+      color: #fff;
       border: none;
-      background: rgba(0, 0, 0, 0.48);
-      color: #ffffff;
-      font-size: 16px;
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(229, 107, 142, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .surprise-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(229, 107, 142, 0.45);
+    }
+
+    .surprise-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ---------------- SCREEN 2: GIFT BOX HUB ---------------- */
+    #screen-box {
+      background-color: #eef4ea;
+      background-image:
+        linear-gradient(90deg, rgba(188, 211, 178, 0.35) 50%, transparent 50%),
+        linear-gradient(rgba(188, 211, 178, 0.35) 50%, transparent 50%);
+      background-size: 46px 46px;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .box-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 5.5vw, 2.7rem);
+      color: #d15368;
+      text-shadow: 2px 3px 0px #fff;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .box-hint {
+      font-size: 0.92rem;
+      color: #6b5258;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .heart-stage {
+      position: relative;
+      width: min(92vw, 380px);
+      height: 340px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .nav-arrow.prev { left: 8px; }
-    .nav-arrow.next { right: 8px; }
+    /* Open Tray (Inside Box) */
+    .heart-tray {
+      position: relative;
+      width: 310px;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    /* Interactive Cake */
-    .cake-box {
-      margin-top: 4px;
+    .tray-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 20px rgba(173, 89, 114, 0.25));
+    }
+
+    /* Clickable Items inside Heart Box */
+    .gift-items {
+      position: relative;
+      z-index: 3;
+      width: 220px;
+      height: 190px;
+      margin-top: -15px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      place-items: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease 0.25s;
+    }
+
+    .heart-stage.opened .gift-items {
+      opacity: 1;
       pointer-events: auto;
+    }
+
+    .gift-item {
+      background: none;
+      border: none;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 3px;
+      transition: transform 0.22s ease;
     }
 
-    .cake-box svg {
-      width: 96px;
-      height: 82px;
+    .gift-item:hover {
+      transform: scale(1.16) rotate(-4deg);
     }
 
-    .flame {
-      transform-origin: center bottom;
-      animation: flicker 0.35s infinite alternate;
-      transition: opacity 0.3s ease;
+    .gift-item span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #7c3b4d;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 7px;
+      border-radius: 10px;
     }
 
-    .cake-box.blown .flame {
-      opacity: 0;
-      animation: none;
+    .item-4 { grid-column: 1 / span 2; }
+    .item-5 { grid-column: 2 / span 2; margin-left: 24px; }
+
+    /* Heart Box Lid */
+    .heart-lid {
+      position: absolute;
+      width: 318px;
+      height: 298px;
+      z-index: 5;
+      cursor: pointer;
+      transition: transform 0.85s cubic-bezier(0.34, 1.35, 0.64, 1), opacity 0.5s ease;
+      filter: drop-shadow(0 14px 24px rgba(189, 77, 111, 0.35));
     }
 
-    @keyframes flicker {
-      0% { transform: scaleY(1) rotate(-3deg); }
-      100% { transform: scaleY(1.18) rotate(3deg); }
+    .heart-stage.opened .heart-lid {
+      transform: translateX(-230px) rotate(-18deg) scale(0.86);
+      opacity: 0.35;
+      pointer-events: none;
     }
 
-    .cake-hint {
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.72);
+    @media (max-width: 600px) {
+      .heart-stage.opened .heart-lid {
+        transform: translateY(-230px) rotate(-12deg) scale(0.75);
+        opacity: 0;
+      }
     }
 
-    .bottom-controls {
+    /* Back Button */
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.9);
+      color: #a6445f;
+      border: 2px solid #f4b6c6;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s;
+    }
+
+    .back-btn:hover {
+      transform: translateX(-3px);
+    }
+
+    /* ---------------- SCREEN 3: LETTER & BOUQUET ---------------- */
+    #screen-letter {
+      background: linear-gradient(135deg, #f9e6f0 0%, #ede3f8 50%, #fceef3 100%);
+    }
+
+    .letter-card {
+      background: rgba(255, 252, 254, 0.88);
+      border: 2px solid #f2c8d8;
+      border-radius: 24px;
+      max-width: 820px;
+      width: 100%;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 18px 40px rgba(173, 102, 134, 0.16);
+    }
+
+    .letter-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.65;
+      color: #5b3b49;
+      white-space: pre-line;
+    }
+
+    .bouquet-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 700px) {
+      .letter-card {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+        margin-top: 40px;
+      }
+      .bouquet-box svg {
+        max-width: 190px;
+      }
+    }
+
+    /* ---------------- SCREEN 4: HEART JAR ---------------- */
+    #screen-jar {
+      background: linear-gradient(180deg, #eff5eb 0%, #e1edd9 100%);
+      overflow: hidden;
+    }
+
+    .jar-layout {
+      max-width: 820px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .jar-wrapper {
+      position: relative;
+      width: 270px;
+      height: 330px;
+      margin: 0 auto;
+    }
+
+    .jar-body {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 235px;
+      height: 275px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 4px solid rgba(255, 255, 255, 0.95);
+      border-radius: 46px 46px 38px 38px;
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.9), 0 14px 28px rgba(105, 136, 97, 0.16);
+      padding: 28px 14px 16px;
       display: flex;
       flex-wrap: wrap;
+      align-content: flex-end;
       justify-content: center;
       gap: 8px;
-      pointer-events: auto;
     }
 
-    .action-btn {
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 12px;
+    .jar-lid {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 44px;
+      background: linear-gradient(180deg, #f9dc8c, #e5be60);
+      border-radius: 14px;
+      border: 3px solid #d4aa4c;
+      z-index: 3;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .jar-heart {
+      background: #e56b8e;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 9px 11px;
+      border-radius: 18px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(216, 90, 127, 0.3);
+      transition: transform 0.2s, background 0.2s;
+      max-width: 96px;
+    }
+
+    .jar-heart:nth-child(even) {
+      background: #f28ba8;
+      transform: rotate(5deg);
+    }
+
+    .jar-heart:nth-child(odd) {
+      transform: rotate(-5deg);
+    }
+
+    .jar-heart:hover {
+      transform: scale(1.12) rotate(0deg);
+      background: #d84a75;
+    }
+
+    .jar-title-box {
+      text-align: center;
+    }
+
+    .jar-big-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      color: #4f634c;
+      line-height: 1.25;
+      letter-spacing: 2px;
+    }
+
+    .jar-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      color: #d85a7f;
+      display: block;
+      margin: 4px 0 12px;
+    }
+
+    .jar-badge {
+      display: inline-block;
+      border: 2px solid #d85a7f;
+      color: #d85a7f;
+      background: #fff;
+      padding: 6px 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .jar-note-preview {
+      margin-top: 18px;
+      min-height: 44px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 10px 16px;
       font-weight: 600;
+      color: #6b4752;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (max-width: 700px) {
+      .jar-layout {
+        grid-template-columns: 1fr;
+        margin-top: 48px;
+      }
+    }
+
+    /* ---------------- SCREEN 5: PHOTO GALLERY ---------------- */
+    #screen-photos {
+      background: #faf6f3;
+    }
+
+    .gallery-card {
+      max-width: 900px;
+      width: 100%;
+      background: #fff;
+      padding: 28px 22px 34px;
+      border-radius: 22px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .photo-frame {
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f6e7ec;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      position: relative;
+      transition: transform 0.25s;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #a66a7c;
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .gallery-caption {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 3vw, 1.55rem);
+      color: #5e4454;
+      min-height: 2.4em;
+    }
+
+    @media (max-width: 680px) {
+      .photo-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-card {
+        margin-top: 44px;
+      }
+    }
+
+    /* ---------------- SCREEN 6: MUSIC PLAYER ---------------- */
+    #screen-music {
+      background: #f5f2f0;
+    }
+
+    .player-card {
+      max-width: 480px;
+      width: 100%;
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .album-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2b2428, #5b3b49);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .album-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 12, 16, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 16px;
+    }
+
+    .cover-overlay h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .song-label {
+      text-align: left;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+      color: #4a353b;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      accent-color: #d85a7f;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #8c747b;
+      margin-bottom: 14px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #4a353b;
       cursor: pointer;
     }
 
-    .action-btn.hot {
-      background: linear-gradient(90deg, #ff3cac, #ff7a18);
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #2f2629;
+      color: #fff;
       border: none;
-      box-shadow: 0 0 18px rgba(255, 92, 138, 0.55);
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
     }
 
-    .tap-note {
-      width: 100%;
+    .play-btn:hover {
+      transform: scale(1.07);
+    }
+
+    /* ---------------- SCREEN 7: AWARD ---------------- */
+    #screen-award {
+      background: radial-gradient(circle at center, #ffdbe7 0%, #fff4f7 70%);
       text-align: center;
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .award-card {
+      max-width: 680px;
+      width: 100%;
+      padding: 46px 28px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(235, 165, 187, 0.55);
+      box-shadow: 0 18px 42px rgba(216, 90, 127, 0.14);
+    }
+
+    .award-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+      letter-spacing: 3px;
+      color: #4f313b;
+      margin-bottom: 10px;
+    }
+
+    .award-sub {
+      font-size: 0.9rem;
+      color: #84626d;
+      margin-bottom: 14px;
+    }
+
+    .award-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.6rem, 7vw, 4rem);
+      color: #c84b72;
+      margin: 8px 0;
+    }
+
+    .award-line {
+      width: 210px;
+      height: 1.5px;
+      background: #c8899d;
+      margin: 0 auto 20px;
+    }
+
+    .award-msg {
+      max-width: 480px;
+      margin: 0 auto 26px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #5d414a;
     }
   </style>
 </head>
 <body>
-  <canvas id="fxCanvas"></canvas>
 
-  <!-- Original Song File ('song.mp3' in same GitHub repo) -->
-  <audio id="bgSong" src="song.mp3" loop preload="auto" playsinline></audio>
+  <!-- ================= SCREEN 1: SURPRISE AWAITING ================= -->
+  <section id="screen-landing" class="screen active">
+    <h1 class="landing-title">SURPRISE AWAITING</h1>
 
-  <!-- SCREEN 1: SURPRISE AWAITING (Cat Image -> upload as intro1.jpg) -->
-  <div id="screen1">
-    <div class="intro-timer" id="introTimer">✨ 25 Dec Special for Khushi</div>
-    <div class="intro-media">
-      <img id="intro1Img" class="intro-img" alt="Surprise Awaiting" />
-      <div id="intro1Fallback" class="fallback-box">
-        <h2>SURPRISE AWAITING</h2>
-        <div class="fallback-emoji">🐱🎀</div>
-      </div>
+    <!-- Cute Pastel Cat SVG with Pink Whiskers -->
+    <div class="cat-wrap">
+      <svg viewBox="0 0 220 200" width="210" height="190">
+        <!-- Ears -->
+        <polygon points="52,78 65,24 100,56" fill="#d8cbb8" stroke="#6c584c" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="62,68 70,38 92,58" fill="#f7b7c8"/>
+        <polygon points="168,78 155,24 120,56" fill="#d8cbb8" stroke="#6c584c" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="158,68 150,38 128,58" fill="#f7b7c8"/>
+        <!-- Face -->
+        <ellipse cx="110" cy="112" rx="64" ry="56" fill="#f7f2eb" stroke="#6c584c" stroke-width="3"/>
+        <!-- Forehead Patch -->
+        <path d="M72 68 Q110 50 148 68 Q135 90 110 86 Q85 90 72 68Z" fill="#cbb79d"/>
+        <!-- Eyes -->
+        <circle cx="86" cy="108" r="11" fill="#2c2527"/>
+        <circle cx="82" cy="104" r="3.8" fill="#fff"/>
+        <circle cx="134" cy="108" r="11" fill="#2c2527"/>
+        <circle cx="130" cy="104" r="3.8" fill="#fff"/>
+        <!-- Blush -->
+        <ellipse cx="70" cy="122" rx="10" ry="6" fill="#f8b4c4" opacity="0.7"/>
+        <ellipse cx="150" cy="122" rx="10" ry="6" fill="#f8b4c4" opacity="0.7"/>
+        <!-- Nose & Mouth -->
+        <polygon points="105,119 115,119 110,125" fill="#e8879f"/>
+        <path d="M100 130 Q105 137 110 130 Q115 137 120 130" fill="none" stroke="#6c584c" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Pink Ribbon Whiskers -->
+        <g stroke="#f48fb1" stroke-width="4" stroke-linecap="round">
+          <line x1="20" y1="104" x2="52" y2="112"/>
+          <line x1="16" y1="118" x2="50" y2="120"/>
+          <line x1="22" y1="134" x2="54" y2="128"/>
+          <line x1="200" y1="104" x2="168" y2="112"/>
+          <line x1="204" y1="118" x2="170" y2="120"/>
+          <line x1="198" y1="134" x2="166" y2="128"/>
+        </g>
+      </svg>
     </div>
-    <button class="tap-pill" id="screen1Btn">Tap to Open Surprise 👆</button>
-  </div>
 
-  <!-- SCREEN 2: CLICK ON ITEMS TO OPEN (Heart Box -> upload as intro2.jpg) -->
-  <div id="screen2">
-    <div class="intro-media">
-      <img id="intro2Img" class="intro-img" alt="Click on items to open" />
-      <div id="intro2Fallback" class="fallback-box">
-        <h2 style="color:#e6397b;">click on items to open</h2>
-        <div class="fallback-emoji">💝</div>
-      </div>
-    </div>
-    <button class="heart-hint" id="screen2Btn">Tap the Heart Gift Box 💝</button>
-  </div>
+    <button class="surprise-btn" onclick="showScreen('screen-box')">
+      SURPRISE ✦
+    </button>
+  </section>
 
-  <!-- SCREEN 3: MAIN CELEBRATION -->
-  <div id="celebrationUI">
-    <div class="top-bar">
-      <div class="pill-btn" id="miniTimer">🎂 25 Dec Special</div>
-      <button class="pill-btn" id="soundToggle">🔊 Until I Found You</button>
-    </div>
+  <!-- ================= SCREEN 2: HEART GIFT BOX ================= -->
+  <section id="screen-box" class="screen">
+    <button class="back-btn" onclick="showScreen('screen-landing')">← Back</button>
 
-    <div class="center-stage">
-      <div class="date-tag">✨ 25 DECEMBER ADVANCE WISH ✨</div>
-      <div id="wishHeading">
-        Happy Birthday in Advance
-        <span class="khushi-name">Khushi! 🎉</span>
-      </div>
-      <div class="font-chip" id="fontLabel">Style 1 / 10 • Pacifico</div>
+    <h2 class="box-heading">click on items to open</h2>
+    <p class="box-hint" id="boxHint">Tap the pink heart box first!</p>
 
-      <!-- Auto-Swiping Photo Frame (Auto-loads 1 to 15 from repo) -->
-      <div class="photo-stage" id="photoStage">
-        <div class="photo-track" id="photoTrack"></div>
-        <div class="photo-counter" id="photoCounter">1 / 1</div>
-        <button class="nav-arrow prev" id="prevPhoto" aria-label="Previous">‹</button>
-        <button class="nav-arrow next" id="nextPhoto" aria-label="Next">›</button>
-      </div>
-
-      <!-- Interactive SVG Cake -->
-      <div class="cake-box" id="cakeBox" title="Tap candles!">
-        <svg viewBox="0 0 140 120">
-          <ellipse cx="70" cy="110" rx="56" ry="8" fill="rgba(255,255,255,0.22)" />
-          <rect x="24" y="72" width="92" height="36" rx="10" fill="#ff5d8f" />
-          <path d="M24 80 Q35 90 46 80 T70 80 T94 80 T116 80 L116 72 L24 72 Z" fill="#fff0f5" />
-          <rect x="38" y="44" width="64" height="30" rx="8" fill="#ffb703" />
-          <path d="M38 52 Q48 60 58 52 T78 52 T102 52 L102 44 L38 44 Z" fill="#fff8e7" />
-          <rect x="52" y="24" width="6" height="20" rx="2" fill="#70d6ff" />
-          <rect x="67" y="20" width="6" height="24" rx="2" fill="#ff70a6" />
-          <rect x="82" y="24" width="6" height="20" rx="2" fill="#7bf1a8" />
-          <path class="flame" d="M55 10 C59 16 59 22 55 23 C51 22 51 16 55 10 Z" fill="#ffd166" />
-          <path class="flame" d="M70 6 C74 12 74 18 70 19 C66 18 66 12 70 6 Z" fill="#ffea00" />
-          <path class="flame" d="M85 10 C89 16 89 22 85 23 C81 22 81 16 85 10 Z" fill="#ffd166" />
+    <div class="heart-stage" id="heartStage">
+      <!-- Inside Heart Tray -->
+      <div class="heart-tray">
+        <svg class="tray-svg" viewBox="0 0 320 300">
+          <path d="M160 278 C160 278 24 198 24 102 C24 48 66 16 112 16 C138 16 154 30 160 44 C166 30 182 16 208 16 C254 16 296 48 296 102 C296 198 160 278 160 278 Z"
+                fill="#fff3f6" stroke="#f1a7bc" stroke-width="10"/>
+          <path d="M160 262 C160 262 38 188 38 104 C38 58 74 30 112 30 C136 30 152 44 160 58 C168 44 184 30 208 30 C246 30 282 58 282 104 C282 188 160 262 160 262 Z"
+                fill="#fde6ee"/>
         </svg>
-        <div class="cake-hint" id="cakeHint">🕯️ Cake pe tap karke candles blow karo!</div>
+
+        <!-- 5 Gift Items -->
+        <div class="gift-items">
+          <!-- 1. Letter -->
+          <button class="gift-item" onclick="showScreen('screen-letter')" title="Open Letter">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <rect x="8" y="16" width="48" height="34" rx="5" fill="#fff" stroke="#d85a7f" stroke-width="3"/>
+              <polyline points="10,18 32,36 54,18" fill="none" stroke="#d85a7f" stroke-width="3"/>
+              <path d="M32 39 C32 39 24 33 24 29 C24 26 27 25 29 27 L32 30 L35 27 C37 25 40 26 40 29 C40 33 32 39 32 39Z" fill="#e56b8e"/>
+            </svg>
+            <span>Letter</span>
+          </button>
+
+          <!-- 2. Heart Jar -->
+          <button class="gift-item" onclick="showScreen('screen-jar')" title="Open Heart Jar">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <rect x="20" y="10" width="24" height="9" rx="3" fill="#f0c969" stroke="#b98f32" stroke-width="2.5"/>
+              <rect x="16" y="19" width="32" height="36" rx="10" fill="#ffffff" stroke="#a6c49f" stroke-width="3"/>
+              <circle cx="27" cy="40" r="6" fill="#e56b8e"/>
+              <circle cx="37" cy="42" r="5" fill="#f48fb1"/>
+              <circle cx="32" cy="31" r="5" fill="#d85a7f"/>
+            </svg>
+            <span>Jar</span>
+          </button>
+
+          <!-- 3. Camera / Photos -->
+          <button class="gift-item" onclick="openPhotos()" title="Open Photos">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <rect x="10" y="18" width="44" height="32" rx="7" fill="#5e5256" stroke="#3c3336" stroke-width="2.5"/>
+              <rect x="22" y="12" width="20" height="7" rx="3" fill="#7c6d72"/>
+              <circle cx="32" cy="34" r="10" fill="#d9eef5" stroke="#fff" stroke-width="3"/>
+              <circle cx="46" cy="25" r="3" fill="#f79bb4"/>
+            </svg>
+            <span>Photos</span>
+          </button>
+
+          <!-- 4. Music Cassette -->
+          <button class="gift-item item-4" onclick="showScreen('screen-music')" title="Open Song">
+            <svg width="48" height="44" viewBox="0 0 64 56">
+              <rect x="6" y="10" width="52" height="36" rx="6" fill="#f6a6be" stroke="#c84b72" stroke-width="2.5"/>
+              <rect x="12" y="16" width="40" height="16" rx="3" fill="#fff"/>
+              <circle cx="22" cy="24" r="4.5" fill="#4a353b"/>
+              <circle cx="42" cy="24" r="4.5" fill="#4a353b"/>
+              <rect x="22" y="37" width="20" height="5" rx="2" fill="#c84b72"/>
+            </svg>
+            <span>Song</span>
+          </button>
+
+          <!-- 5. Award -->
+          <button class="gift-item item-5" onclick="showScreen('screen-award')" title="Open Award">
+            <svg width="44" height="46" viewBox="0 0 64 64">
+              <polygon points="22,38 16,58 28,51 32,58 36,51 48,58 42,38" fill="#e56b8e"/>
+              <circle cx="32" cy="26" r="16" fill="#ffd1df" stroke="#d85a7f" stroke-width="3"/>
+              <text x="32" y="31" text-anchor="middle" font-size="14" fill="#c84b72">★</text>
+            </svg>
+            <span>Award</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Heart Box Lid (Slides Open on Click) -->
+      <div class="heart-lid" onclick="openBox()" title="Click to open gift box">
+        <svg viewBox="0 0 320 300" width="100%" height="100%">
+          <defs>
+            <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fbc2d4"/>
+              <stop offset="100%" stop-color="#eb84a4"/>
+            </linearGradient>
+          </defs>
+          <path d="M160 280 C160 280 20 200 20 100 C20 44 64 12 112 12 C138 12 154 27 160 42 C166 27 182 12 208 12 C256 12 300 44 300 100 C300 200 160 280 160 280 Z"
+                fill="url(#lidGrad)" stroke="#d9678b" stroke-width="4"/>
+          <!-- Ribbon -->
+          <rect x="28" y="108" width="264" height="22" fill="#d94f75" opacity="0.9"/>
+          <rect x="148" y="34" width="24" height="238" fill="#d94f75" opacity="0.9"/>
+          <!-- Bow -->
+          <ellipse cx="132" cy="118" rx="34" ry="20" transform="rotate(-18 132 118)" fill="#f0678d" stroke="#b9375c" stroke-width="2.5"/>
+          <ellipse cx="188" cy="118" rx="34" ry="20" transform="rotate(18 188 118)" fill="#f0678d" stroke="#b9375c" stroke-width="2.5"/>
+          <circle cx="160" cy="119" r="14" fill="#c93e65"/>
+        </svg>
       </div>
     </div>
+  </section>
 
-    <div class="bottom-controls">
-      <button class="action-btn hot" id="megaBlastBtn">🎆 Mega Patake</button>
-      <button class="action-btn" id="nextFontBtn">🔤 Change Font</button>
-      <div class="tap-note">Screen par kahin bhi tap karo patake phodne ke liye ✨</div>
+  <!-- ================= SCREEN 3: LETTER & BOUQUET ================= -->
+  <section id="screen-letter" class="screen">
+    <button class="back-btn" onclick="showScreen('screen-box')">← Back to Box</button>
+
+    <div class="letter-card">
+      <div class="letter-text" id="letterText"></div>
+
+      <!-- Pastel Tulip Bouquet SVG -->
+      <div class="bouquet-box">
+        <svg viewBox="0 0 220 260" width="210" height="250">
+          <!-- Wrapping Paper -->
+          <polygon points="40,120 180,120 132,240 88,240" fill="#f7e2c8" stroke="#d5b28b" stroke-width="3"/>
+          <!-- Stems & Leaves -->
+          <line x1="110" y1="80" x2="110" y2="180" stroke="#6aa067" stroke-width="6" stroke-linecap="round"/>
+          <line x1="75" y1="95" x2="105" y2="175" stroke="#6aa067" stroke-width="5" stroke-linecap="round"/>
+          <line x1="145" y1="95" x2="115" y2="175" stroke="#6aa067" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="74" cy="126" rx="14" ry="28" transform="rotate(-35 74 126)" fill="#7fb67c"/>
+          <ellipse cx="146" cy="126" rx="14" ry="28" transform="rotate(35 146 126)" fill="#7fb67c"/>
+          <!-- Tulips -->
+          <g transform="translate(110,70)">
+            <path d="M-22 10 C-24 -20 -6 -30 0 -10 C6 -30 24 -20 22 10 C18 24 -18 24 -22 10Z" fill="#f58aa8"/>
+          </g>
+          <g transform="translate(72,88) rotate(-18)">
+            <path d="M-19 10 C-20 -18 -5 -26 0 -8 C5 -26 20 -18 19 10 C15 22 -15 22 -19 10Z" fill="#f9b5c8"/>
+          </g>
+          <g transform="translate(148,88) rotate(18)">
+            <path d="M-19 10 C-20 -18 -5 -26 0 -8 C5 -26 20 -18 19 10 C15 22 -15 22 -19 10Z" fill="#f9b5c8"/>
+          </g>
+          <!-- Ribbon Bow -->
+          <rect x="82" y="168" width="56" height="14" rx="5" fill="#e2b659"/>
+          <circle cx="110" cy="175" r="10" fill="#d1a03e"/>
+        </svg>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ================= SCREEN 4: HEART JAR ================= -->
+  <section id="screen-jar" class="screen">
+    <button class="back-btn" onclick="showScreen('screen-box')">← Back to Box</button>
+
+    <div class="jar-layout">
+      <div class="jar-wrapper">
+        <div class="jar-lid"></div>
+        <div class="jar-body" id="jarHearts"></div>
+      </div>
+
+      <div class="jar-title-box">
+        <div class="jar-big-text">
+          EVERYTHING<br/>I LOVE ABOUT
+          <span class="jar-script">You</span>
+        </div>
+        <div class="jar-badge" id="jarBadge">MY FAVOURITE</div>
+        <div class="jar-note-preview" id="jarPreview">
+          Tap any heart inside the jar to read it!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 5: 4 PHOTOS GALLERY ================= -->
+  <section id="screen-photos" class="screen">
+    <button class="back-btn" onclick="showScreen('screen-box')">← Back to Box</button>
+
+    <div class="gallery-card">
+      <div class="photo-strip" id="photoStrip"></div>
+      <p class="gallery-caption" id="typedCaption"></p>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 6: MUSIC PLAYER ================= -->
+  <section id="screen-music" class="screen">
+    <button class="back-btn" onclick="showScreen('screen-box')">← Back to Box</button>
+
+    <div class="player-card">
+      <div class="album-cover">
+        <img id="musicCover" src="1.jpg" alt="Song Cover" onerror="this.style.display='none'" />
+        <div class="cover-overlay">
+          <h3 id="musicCoverTitle">Our Special Song</h3>
+        </div>
+      </div>
+
+      <div class="song-label" id="songTitleLabel">OUR SPECIAL SONG ♥</div>
+
+      <input type="range" id="progressBar" class="progress-bar" value="0" min="0" max="100" />
+      <div class="time-row">
+        <span id="curTime">0:00</span>
+        <span id="durTime">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" onclick="seekAudio(-10)" title="Back 10s">⏮</button>
+        <button class="play-btn" id="playBtn" onclick="toggleAudio()">▶</button>
+        <button class="ctrl-btn" onclick="seekAudio(10)" title="Forward 10s">⏭</button>
+      </div>
+
+      <audio id="bgAudio" preload="metadata"></audio>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 7: AWARD CERTIFICATE ================= -->
+  <section id="screen-award" class="screen">
+    <button class="back-btn" onclick="showScreen('screen-box')">← Back to Box</button>
+
+    <div class="award-card">
+      <h2 class="award-title" id="awardTitle">BEST PERSON AWARD</h2>
+      <p class="award-sub">This award is proudly presented to</p>
+      <div class="award-name" id="awardName">Your Name</div>
+      <div class="award-line"></div>
+      <p class="award-msg" id="awardMessage"></p>
+
+      <!-- Award Rosette SVG -->
+      <svg viewBox="0 0 100 110" width="84" height="92">
+        <polygon points="34,62 24,104 42,92 50,104 58,92 76,104 66,62" fill="#d84a6f"/>
+        <circle cx="50" cy="44" r="28" fill="#f78ca8" stroke="#c83c63" stroke-width="4"/>
+        <circle cx="50" cy="44" r="20" fill="#ffe6ee"/>
+        <text x="50" y="51" text-anchor="middle" font-size="20" fill="#c83c63">♥</text>
+      </svg>
+    </div>
+  </section>
 
   <script>
-    // ===== CHORUS TIMING (Seconds mein — slowed/edit ho toh bas ye 2 number badalna) =====
-    const SONG_START = 38; // "I would never fall in love again until I found her..."
-    const SONG_END = 70;   // "...I found you"
+    /* ==============================================================
+       YAHAN APNA DATA EDIT KARO (GitHub me upload karne se pehle)
+       ============================================================== */
+    const CONFIG = {
+      // 1. Apni 4 photos ke filenames (GitHub repo me same naam se upload karna)
+      photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"],
 
-    // 1. Live Countdown to 25 December
-    function getTargetDate() {
-      const now = new Date();
-      let year = now.getFullYear();
-      let target = new Date(year, 11, 25, 0, 0, 0);
-      if (now > target) target = new Date(year + 1, 11, 25, 0, 0, 0);
-      return target;
-    }
-    const targetDate = getTargetDate();
+      // 2. Photos ke neeche chalne wala typing message
+      photoCaption: "Here's a little reminder of how pretty you are...",
 
-    function updateCountdown() {
-      const diff = Math.max(0, targetDate - new Date());
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-      const pad = (n) => String(n).padStart(2, '0');
-      const text = diff === 0 ? '🎉 Happy Birthday Khushi!' : `⏳ ${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
-      document.getElementById('miniTimer').textContent = text;
-      document.getElementById('introTimer').textContent =
-        diff === 0 ? '🎉 Happy Birthday Khushi!' : `✨ 25 Dec Special • ${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+      // 3. Song file (GitHub repo me song.mp3 naam se upload karna)
+      songFile: "song.mp3",
+      songTitle: "UNTIL I FOUND YOU ♥",
+      songCoverText: "Dedicated to You",
 
-    // 2. Helper to Load Intro Images (intro1 & intro2) & Gallery Photos (1 to 15)
-    function testImage(url) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(url);
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
-    }
+      // 4. Love / Appreciation Letter
+      letter: `Just wanted to make a small digital surprise to remind you how special you are.
 
-    async function findImageByName(baseName) {
-      const exts = ['jpg', 'png', 'jpeg', 'webp', 'JPG', 'PNG'];
-      for (const ext of exts) {
-        const found = await testImage(`${baseName}.${ext}`);
-        if (found) return found;
-      }
-      return null;
-    }
+Even on busy or ordinary days, talking to you makes everything feel lighter and brighter. Thank you for always bringing so much warmth, laughter, and positivity into my life.
 
-    async function loadIntroImage(baseName, imgId, fallbackId) {
-      const found = await findImageByName(baseName);
-      if (found) {
-        const imgEl = document.getElementById(imgId);
-        imgEl.src = found;
-        imgEl.classList.add('loaded');
-        document.getElementById(fallbackId).style.display = 'none';
-      }
+Sending you this little bouquet and lots of smiles today!`,
+
+      // 5. Heart Jar ke andar ke notes (jitne chaho change kar lo)
+      jarBadge: "MY FAVOURITE",
+      jarNotes: [
+        { label: "Your Smile", full: "Your smile instantly makes any bad day ten times better." },
+        { label: "Your Laugh", full: "Hearing you laugh is genuinely one of the best sounds ever." },
+        { label: "Your Kindness", full: "The way you care for people around you is so rare." },
+        { label: "Your Vibe", full: "Being around you always feels effortless and comfortable." },
+        { label: "Your Eyes", full: "They light up every single time you talk about what you love." },
+        { label: "Every Moment", full: "Even the simplest conversations with you become my favourite memories." }
+      ],
+
+      // 6. Award Certificate
+      awardTitle: "BEST GIRLFRIEND AWARD", // Chaaho to "BEST FRIEND AWARD" kar dena
+      awardName: "Name Here",
+      awardMessage: "You are one of the most wonderful people I have ever met. Thank you for bringing so much joy into my life and always making every moment unforgettable."
+    };
+
+    /* ==============================================================
+       APP LOGIC (Isse neeche kuch change karne ki zaroorat nahi hai)
+       ============================================================== */
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo(0, 0);
     }
 
-    loadIntroImage('intro1', 'intro1Img', 'intro1Fallback');
-    loadIntroImage('intro2', 'intro2Img', 'intro2Fallback');
-
-    // Auto-detect Gallery Photos (1 to 15, stops after 2 misses)
-    const photoStage = document.getElementById('photoStage');
-    const photoTrack = document.getElementById('photoTrack');
-    const photoCounter = document.getElementById('photoCounter');
-    const prevPhotoBtn = document.getElementById('prevPhoto');
-    const nextPhotoBtn = document.getElementById('nextPhoto');
-
-    let photoUrls = [];
-    let currentSlide = 0;
-    let swipeInterval = null;
-
-    async function loadPhotos() {
-      let misses = 0;
-      for (let i = 1; i <= 15; i++) {
-        const found = await findImageByName(String(i));
-        if (found) {
-          photoUrls.push(found);
-          misses = 0;
-        } else {
-          misses++;
-          if (misses >= 2) break;
-        }
-      }
-
-      if (photoUrls.length === 0) return;
-
-      photoTrack.innerHTML = '';
-      photoUrls.forEach((src) => {
-        const slide = document.createElement('div');
-        slide.className = 'photo-slide';
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = 'Khushi memory';
-        slide.appendChild(img);
-        photoTrack.appendChild(slide);
-      });
-
-      photoStage.classList.add('has-photos');
-      if (photoUrls.length === 1) {
-        prevPhotoBtn.style.display = 'none';
-        nextPhotoBtn.style.display = 'none';
-        photoCounter.style.display = 'none';
-      }
-      updateSlide(0);
-      resetAutoSwipe();
+    function openBox() {
+      document.getElementById("heartStage").classList.add("opened");
+      document.getElementById("boxHint").textContent = "Choose any gift inside the box!";
     }
 
-    function updateSlide(idx) {
-      if (photoUrls.length === 0) return;
-      currentSlide = (idx + photoUrls.length) % photoUrls.length;
-      photoTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-      photoCounter.textContent = `${currentSlide + 1} / ${photoUrls.length}`;
-    }
+    // Load Letter
+    document.getElementById("letterText").textContent = CONFIG.letter;
 
-    function resetAutoSwipe() {
-      clearInterval(swipeInterval);
-      if (photoUrls.length > 1) {
-        swipeInterval = setInterval(() => updateSlide(currentSlide + 1), 2800);
-      }
-    }
-
-    prevPhotoBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      updateSlide(currentSlide - 1);
-      resetAutoSwipe();
+    // Load Heart Jar
+    document.getElementById("jarBadge").textContent = CONFIG.jarBadge;
+    const jarBox = document.getElementById("jarHearts");
+    const jarPreview = document.getElementById("jarPreview");
+    CONFIG.jarNotes.forEach(note => {
+      const btn = document.createElement("div");
+      btn.className = "jar-heart";
+      btn.textContent = "♥ " + note.label;
+      btn.onclick = () => {
+        jarPreview.textContent = note.full;
+      };
+      jarBox.appendChild(btn);
     });
 
-    nextPhotoBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      updateSlide(currentSlide + 1);
-      resetAutoSwipe();
+    // Load 4 Photos
+    const photoStrip = document.getElementById("photoStrip");
+    CONFIG.photos.forEach((src, i) => {
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+      frame.innerHTML = `
+        <img src="${src}" alt="Photo ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="photo-fallback">Upload ${src} to GitHub</div>
+      `;
+      photoStrip.appendChild(frame);
     });
 
-    let touchStartX = 0;
-    photoStage.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-
-    photoStage.addEventListener('touchend', (e) => {
-      const diffX = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diffX) > 35 && photoUrls.length > 1) {
-        updateSlide(diffX > 0 ? currentSlide + 1 : currentSlide - 1);
-        resetAutoSwipe();
-      }
-    });
-
-    loadPhotos();
-
-    // 3. 10 Different Font Styles Cycling
-    const fontStyles = [
-      { family: "'Pacifico', cursive", name: 'Pacifico', color: '#ffe5ec' },
-      { family: "'Dancing Script', cursive", name: 'Dancing Script', color: '#ffd166' },
-      { family: "'Bangers', cursive", name: 'Bangers', color: '#ff99c8' },
-      { family: "'Lobster', cursive", name: 'Lobster', color: '#a9def9' },
-      { family: "'Cinzel Decorative', serif", name: 'Cinzel Royal', color: '#fff3b0' },
-      { family: "'Righteous', cursive", name: 'Righteous', color: '#caffbf' },
-      { family: "'Abril Fatface', serif", name: 'Abril Fatface', color: '#ffc6ff' },
-      { family: "'Fredoka', sans-serif", name: 'Fredoka', color: '#9bf6ff' },
-      { family: "'Monoton', cursive", name: 'Monoton Neon', color: '#fdffb6' },
-      { family: "'Playfair Display', serif", name: 'Playfair Classic', color: '#ffd6a5' }
-    ];
-    let currentFont = 0;
-    let fontInterval = null;
-    const wishHeading = document.getElementById('wishHeading');
-    const fontLabel = document.getElementById('fontLabel');
-
-    function applyFont(idx) {
-      wishHeading.classList.add('swap');
-      setTimeout(() => {
-        const f = fontStyles[idx];
-        wishHeading.style.fontFamily = f.family;
-        wishHeading.style.color = f.color;
-        fontLabel.textContent = `Style ${idx + 1} / ${fontStyles.length} • ${f.name}`;
-        wishHeading.classList.remove('swap');
-      }, 260);
+    let typingTimer = null;
+    function openPhotos() {
+      showScreen("screen-photos");
+      const captionEl = document.getElementById("typedCaption");
+      captionEl.textContent = "";
+      clearInterval(typingTimer);
+      let idx = 0;
+      typingTimer = setInterval(() => {
+        captionEl.textContent += CONFIG.photoCaption.charAt(idx);
+        idx++;
+        if (idx >= CONFIG.photoCaption.length) clearInterval(typingTimer);
+      }, 45);
     }
 
-    function nextFont() {
-      currentFont = (currentFont + 1) % fontStyles.length;
-      applyFont(currentFont);
+    // Load Music Player
+    const audio = document.getElementById("bgAudio");
+    const playBtn = document.getElementById("playBtn");
+    const progressBar = document.getElementById("progressBar");
+    const curTime = document.getElementById("curTime");
+    const durTime = document.getElementById("durTime");
+
+    audio.src = CONFIG.songFile;
+    document.getElementById("songTitleLabel").textContent = CONFIG.songTitle;
+    document.getElementById("musicCoverTitle").textContent = CONFIG.songCoverText;
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
     }
 
-    // 4. Audio Engine: Viral Chorus Loop of 'song.mp3' + Clean Fallback
-    const bgSong = document.getElementById('bgSong');
-    bgSong.volume = 0.85;
-
-    let songFailed = false;
-    let usingRealSong = false;
-    let audioCtx = null;
-    let soundOn = true;
-    let melodyTimer = null;
-    let noteIndex = 0;
-
-    bgSong.addEventListener('error', () => {
-      songFailed = true;
-      usingRealSong = false;
-    });
-
-    function keepInChorus() {
-      if (bgSong.seeking || !bgSong.duration) return;
-      if (bgSong.duration <= SONG_START + 2) return;
-      const end = Math.min(SONG_END, bgSong.duration - 0.3);
-      if (bgSong.currentTime < SONG_START - 0.5 || bgSong.currentTime >= end) {
-        bgSong.currentTime = SONG_START;
-      }
-    }
-
-    bgSong.addEventListener('loadedmetadata', keepInChorus);
-    bgSong.addEventListener('play', keepInChorus);
-    bgSong.addEventListener('timeupdate', keepInChorus);
-
-    const fallbackMelody = [
-      [349.23, 320], [392.00, 320], [466.16, 480], [466.16, 320], [523.25, 480], [466.16, 320], [440.00, 320], [392.00, 320], [349.23, 620],
-      [293.66, 320], [349.23, 320], [392.00, 520], [392.00, 320], [349.23, 760],
-      [349.23, 320], [392.00, 320], [466.16, 480], [466.16, 320], [523.25, 480], [466.16, 320], [440.00, 320], [392.00, 320], [349.23, 420],
-      [293.66, 320], [349.23, 320], [392.00, 420], [349.23, 320], [311.13, 360], [293.66, 860]
-    ];
-
-    function initAudio() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AC();
-      }
-      if (soundOn && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    function playClickChime() {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(587.33, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.24);
-    }
-
-    function playFallbackNote(freq, durationMs) {
-      if (!soundOn || !audioCtx || usingRealSong) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = 'sine';
-      osc2.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq / 2, now);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.12, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + durationMs / 1000);
-
-      osc.connect(gain);
-      osc2.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      osc2.start(now);
-      osc.stop(now + durationMs / 1000 + 0.05);
-      osc2.stop(now + durationMs / 1000 + 0.05);
-    }
-
-    function loopFallbackMelody() {
-      clearTimeout(melodyTimer);
-      if (!soundOn || usingRealSong) return;
-      const [freq, dur] = fallbackMelody[noteIndex];
-      playFallbackNote(freq, dur);
-      noteIndex = (noteIndex + 1) % fallbackMelody.length;
-      melodyTimer = setTimeout(loopFallbackMelody, dur + 35);
-    }
-
-    function startMusic() {
-      if (!soundOn) return;
-      if (songFailed) {
-        usingRealSong = false;
-        loopFallbackMelody();
-        return;
-      }
-      if (bgSong.duration && bgSong.duration > SONG_START + 2 && bgSong.currentTime < SONG_START) {
-        bgSong.currentTime = SONG_START;
-      }
-      const playPromise = bgSong.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          usingRealSong = true;
-          clearTimeout(melodyTimer);
-          keepInChorus();
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play().then(() => {
+          playBtn.textContent = "❚❚";
         }).catch(() => {
-          usingRealSong = false;
-          loopFallbackMelody();
+          alert("song.mp3 file repo me upload nahi hui ya browser ne audio block kiya hai.");
         });
       } else {
-        usingRealSong = false;
-        loopFallbackMelody();
+        audio.pause();
+        playBtn.textContent = "▶";
       }
     }
 
-    function playCrackerPop() {
-      if (!soundOn || !audioCtx || audioCtx.state !== 'running') return;
-      const now = audioCtx.currentTime;
-      const bufferSize = Math.floor(audioCtx.sampleRate * 0.18);
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
-      }
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(550 + Math.random() * 650, now);
-
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      noise.start(now);
+    function seekAudio(delta) {
+      audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + delta));
     }
 
-    // 5. Crisp DPR-Scaled Fireworks, Anaar & Confetti Canvas Engine
-    const canvas = document.getElementById('fxCanvas');
-    const ctx = canvas.getContext('2d');
-    let W = window.innerWidth;
-    let H = window.innerHeight;
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
-      canvas.width = Math.floor(W * dpr);
-      canvas.height = Math.floor(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    const colors = ['#ff3cac', '#ffd166', '#06d6a0', '#118ab2', '#ff70a6', '#7bf1a8', '#fff07c', '#c77dff', '#ff9f1c'];
-    const rockets = [];
-    const particles = [];
-    const confetti = [];
-    let started = false;
-
-    function launchRocket(targetX, targetY) {
-      const x = targetX ?? (W * 0.15 + Math.random() * W * 0.7);
-      const y = H + 10;
-      const ty = targetY ?? (H * 0.14 + Math.random() * H * 0.36);
-      rockets.push({
-        x, y,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: -Math.sqrt(2 * 0.14 * (y - ty)) - 1.5,
-        ty,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      });
-    }
-
-    function explode(x, y, baseColor, count = 68) {
-      playCrackerPop();
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-        const speed = 1.5 + Math.random() * 5.2;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          decay: 0.012 + Math.random() * 0.015,
-          color: Math.random() > 0.25 ? baseColor : colors[Math.floor(Math.random() * colors.length)],
-          size: 1.8 + Math.random() * 2.4
-        });
-      }
-    }
-
-    function spawnAnaarSparks() {
-      const bases = [W * 0.12, W * 0.88];
-      bases.forEach((bx) => {
-        for (let i = 0; i < 3; i++) {
-          particles.push({
-            x: bx + (Math.random() - 0.5) * 8,
-            y: H - 6,
-            vx: (Math.random() - 0.5) * 2.4,
-            vy: -(4.5 + Math.random() * 5.5),
-            alpha: 1,
-            decay: 0.02 + Math.random() * 0.018,
-            color: Math.random() > 0.4 ? '#ffd166' : '#ff9f1c',
-            size: 1.5 + Math.random() * 1.8
-          });
-        }
-      });
-    }
-
-    function spawnConfetti(amount = 45) {
-      for (let i = 0; i < amount; i++) {
-        confetti.push({
-          x: Math.random() * W,
-          y: -10 - Math.random() * H * 0.4,
-          w: 6 + Math.random() * 6,
-          h: 4 + Math.random() * 4,
-          vx: (Math.random() - 0.5) * 1.5,
-          vy: 1.4 + Math.random() * 2.2,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.15,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        });
-      }
-    }
-
-    let frame = 0;
-    function animate() {
-      requestAnimationFrame(animate);
-      if (!started) return;
-
-      ctx.fillStyle = 'rgba(7, 4, 20, 0.22)';
-      ctx.fillRect(0, 0, W, H);
-
-      frame++;
-      if (frame % 36 === 0) launchRocket();
-      if (frame % 4 === 0) spawnAnaarSparks();
-
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.x += r.vx;
-        r.y += r.vy;
-        r.vy += 0.14;
-
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = r.color;
-        ctx.fill();
-
-        if (r.vy >= 0 || r.y <= r.ty) {
-          explode(r.x, r.y, r.color, 72);
-          rockets.splice(i, 1);
-        }
-      }
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.985;
-        p.vy = p.vy * 0.985 + 0.06;
-        p.alpha -= p.decay;
-
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        ctx.globalAlpha = p.alpha;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      for (let i = confetti.length - 1; i >= 0; i--) {
-        const c = confetti[i];
-        c.x += c.vx;
-        c.y += c.vy;
-        c.rot += c.vrot;
-        if (c.y > H + 20) c.y = -15;
-
-        ctx.save();
-        ctx.translate(c.x, c.y);
-        ctx.rotate(c.rot);
-        ctx.fillStyle = c.color;
-        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-        ctx.restore();
-      }
-    }
-    animate();
-
-    // 6. Step-by-Step Screen Transitions
-    const screen1 = document.getElementById('screen1');
-    const screen2 = document.getElementById('screen2');
-    let step = 1;
-
-    function goToHeartScreen() {
-      if (step !== 1) return;
-      step = 2;
-      initAudio();
-      playClickChime();
-      screen1.classList.add('hidden');
-      screen2.classList.add('active');
-    }
-
-    function startCelebration() {
-      if (step !== 2 || started) return;
-      step = 3;
-      started = true;
-      initAudio();
-      startMusic();
-
-      screen2.classList.remove('active');
-      screen2.classList.add('hidden');
-      document.getElementById('celebrationUI').classList.add('visible');
-
-      // Initial deep night sky background for canvas
-      ctx.fillStyle = '#070414';
-      ctx.fillRect(0, 0, W, H);
-
-      applyFont(0);
-      clearInterval(fontInterval);
-      fontInterval = setInterval(nextFont, 2600);
-      spawnConfetti(55);
-
-      for (let i = 0; i < 5; i++) {
-        setTimeout(() => launchRocket(), i * 240);
-      }
-    }
-
-    screen1.addEventListener('click', goToHeartScreen);
-    screen2.addEventListener('click', startCelebration);
-
-    canvas.addEventListener('pointerdown', (e) => {
-      if (!started) return;
-      initAudio();
-      explode(e.clientX, e.clientY, colors[Math.floor(Math.random() * colors.length)], 80);
+    audio.addEventListener("loadedmetadata", () => {
+      durTime.textContent = formatTime(audio.duration);
     });
 
-    document.getElementById('megaBlastBtn').addEventListener('click', () => {
-      initAudio();
-      for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-          explode(
-            W * (0.15 + Math.random() * 0.7),
-            H * (0.16 + Math.random() * 0.4),
-            colors[Math.floor(Math.random() * colors.length)],
-            85
-          );
-        }, i * 180);
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      progressBar.value = (audio.currentTime / audio.duration) * 100;
+      curTime.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener("ended", () => {
+      playBtn.textContent = "▶";
+    });
+
+    progressBar.addEventListener("input", () => {
+      if (audio.duration) {
+        audio.currentTime = (progressBar.value / 100) * audio.duration;
       }
     });
 
-    document.getElementById('nextFontBtn').addEventListener('click', nextFont);
-
-    document.getElementById('soundToggle').addEventListener('click', (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? '🔊 Until I Found You' : '🔇 Sound: OFF';
-      clearTimeout(melodyTimer);
-
-      if (soundOn) {
-        initAudio();
-        startMusic();
-      } else {
-        bgSong.pause();
-        if (audioCtx && audioCtx.state === 'running') {
-          audioCtx.suspend();
-        }
-      }
-    });
-
-    const cakeBox = document.getElementById('cakeBox');
-    const cakeHint = document.getElementById('cakeHint');
-    cakeBox.addEventListener('click', () => {
-      cakeBox.classList.toggle('blown');
-      const blown = cakeBox.classList.contains('blown');
-      cakeHint.textContent = blown
-        ? '🎉 Wish poori ho! Dobara tap karke candles jalao'
-        : '🕯️ Cake pe tap karke candles blow karo!';
-      if (blown) {
-        explode(W * 0.5, H * 0.45, '#ffd166', 90);
-      }
-    });
+    // Load Award
+    document.getElementById("awardTitle").textContent = CONFIG.awardTitle;
+    document.getElementById("awardName").textContent = CONFIG.awardName;
+    document.getElementById("awardMessage").textContent = CONFIG.awardMessage;
   </script>
 </body>
 </html>
