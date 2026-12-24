@@ -6,7 +6,7 @@
   <title>Surprise Awaiting</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600&family=Great+Vibes&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=Great+Vibes&family=Nunito:wght@700;800;900&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -18,7 +18,7 @@
     body {
       font-family: 'Quicksand', sans-serif;
       color: #4a353b;
-      background: #faf6f2;
+      background: #ffffff;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -27,6 +27,7 @@
       display: none;
       width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       padding: 24px 16px;
       position: relative;
       flex-direction: column;
@@ -73,49 +74,119 @@
 
     /* ================= SCREEN 1: SURPRISE AWAITING ================= */
     #screen-landing {
-      background: #f8f5f2;
+      background:
+        radial-gradient(ellipse at 50% 56%, #ffffff 46%, #ffe3ee 80%, #ffd2e4 100%);
       text-align: center;
-      gap: 20px;
+      justify-content: flex-start;
+      padding-top: clamp(32px, 8.5vh, 72px);
+      padding-bottom: 34px;
+      gap: 6px;
     }
 
-    .landing-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.85rem, 6vw, 3.2rem);
-      letter-spacing: 3px;
-      color: #1f1a1c;
-      font-weight: 600;
+    .curved-title-svg {
+      width: min(94vw, 520px);
+      height: auto;
+      overflow: visible;
+      margin-bottom: -10px;
+    }
+
+    .curved-title-text {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+      fill: #0b090a;
+      letter-spacing: 2px;
     }
 
     .cat-wrap {
-      width: 230px;
-      height: 205px;
+      width: clamp(210px, 56vw, 275px);
+      height: clamp(200px, 54vw, 260px);
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 2px 0 8px;
       animation: floatCat 3s ease-in-out infinite;
+    }
+
+    .cat-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .cat-fallback {
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #a6445f;
+      background: #fff0f5;
+      border: 2px dashed #e58ca8;
+      border-radius: 16px;
+      padding: 20px;
     }
 
     @keyframes floatCat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-7px); }
     }
 
     .surprise-btn {
-      background: linear-gradient(135deg, #f8a2ba, #e76c8f);
-      color: #fff;
+      position: relative;
+      background: #c70b17;
+      color: #ffffff;
       border: none;
-      padding: 13px 40px;
-      border-radius: 50px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      letter-spacing: 2.5px;
+      min-width: 215px;
+      height: 64px;
+      padding: 0 38px;
+      border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(231, 108, 143, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(199, 11, 23, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .surprise-btn:hover {
       transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 26px rgba(199, 11, 23, 0.36);
+    }
+
+    .surprise-btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-shine {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .surprise-btn-label {
+      position: relative;
+      z-index: 2;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1.55rem;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      line-height: 1;
+      padding-bottom: 3px;
+      border-bottom: 2.5px solid #ffffff;
+    }
+
+    .jaanu-note {
+      margin-top: clamp(26px, 5.5vh, 52px);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+      color: #8c2f4f;
+      letter-spacing: 0.4px;
     }
 
     /* ================= SCREEN 2: HEART GIFT BOX ================= */
@@ -893,38 +964,36 @@
 
   <!-- ================= SCREEN 1: SURPRISE AWAITING ================= -->
   <section id="screen-landing" class="screen active">
-    <h1 class="landing-title">SURPRISE AWAITING</h1>
+    <svg class="curved-title-svg" viewBox="0 0 500 112" aria-label="SURPRISE AWAITING">
+      <defs>
+        <path id="titleArc" d="M 28,98 Q 250,26 472,98" fill="none" />
+      </defs>
+      <text class="curved-title-text">
+        <textPath href="#titleArc" startOffset="50%" text-anchor="middle">
+          SURPRISE AWAITING
+        </textPath>
+      </text>
+    </svg>
 
     <div class="cat-wrap">
-      <svg viewBox="0 0 220 200" width="215" height="195">
-        <polygon points="52,78 65,24 100,56" fill="#d8cbb8" stroke="#6c584c" stroke-width="3" stroke-linejoin="round"/>
-        <polygon points="62,68 70,38 92,58" fill="#f7b7c8"/>
-        <polygon points="168,78 155,24 120,56" fill="#d8cbb8" stroke="#6c584c" stroke-width="3" stroke-linejoin="round"/>
-        <polygon points="158,68 150,38 128,58" fill="#f7b7c8"/>
-        <ellipse cx="110" cy="112" rx="64" ry="56" fill="#f7f2eb" stroke="#6c584c" stroke-width="3"/>
-        <path d="M72 68 Q110 50 148 68 Q135 90 110 86 Q85 90 72 68Z" fill="#cbb79d"/>
-        <circle cx="86" cy="108" r="11" fill="#231e20"/>
-        <circle cx="82" cy="104" r="3.8" fill="#fff"/>
-        <circle cx="134" cy="108" r="11" fill="#231e20"/>
-        <circle cx="130" cy="104" r="3.8" fill="#fff"/>
-        <ellipse cx="70" cy="122" rx="10" ry="6" fill="#f8b4c4" opacity="0.72"/>
-        <ellipse cx="150" cy="122" rx="10" ry="6" fill="#f8b4c4" opacity="0.72"/>
-        <polygon points="105,119 115,119 110,125" fill="#e8879f"/>
-        <path d="M100 130 Q105 137 110 130 Q115 137 120 130" fill="none" stroke="#6c584c" stroke-width="2.5" stroke-linecap="round"/>
-        <g stroke="#f48fb1" stroke-width="4" stroke-linecap="round">
-          <line x1="20" y1="104" x2="52" y2="112"/>
-          <line x1="16" y1="118" x2="50" y2="120"/>
-          <line x1="22" y1="134" x2="54" y2="128"/>
-          <line x1="200" y1="104" x2="168" y2="112"/>
-          <line x1="204" y1="118" x2="170" y2="120"/>
-          <line x1="198" y1="134" x2="166" y2="128"/>
-        </g>
-      </svg>
+      <img
+        class="cat-img"
+        src="cat.png"
+        alt="Cute Cat"
+        onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='cat.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+      />
+      <div class="cat-fallback">Upload cat.png in GitHub repo</div>
     </div>
 
     <button class="surprise-btn" onclick="showScreen('screen-box')">
-      ✦ SURPRISE ✦
+      <svg class="btn-shine" viewBox="0 0 240 82" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 192 15 Q 214 17 222 31" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M 18 52 Q 26 66 44 68" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+      </svg>
+      <span class="surprise-btn-label">SURPRISE</span>
     </button>
+
+    <p class="jaanu-note">(for uh jaanu 🥺🫶)</p>
   </section>
 
   <!-- ================= SCREEN 2: HEART GIFT BOX ================= -->
@@ -1168,7 +1237,7 @@
     <div class="award-inner">
       <h2 class="award-heading" id="awardTitle">BEST GIRLFRIEND AWARD</h2>
       <p class="award-sub">this award is presented to:</p>
-      <div class="award-recipient" id="awardName">Khushi Patil</div>
+      <div class="award-recipient" id="awardName">Pooja Gupta</div>
       <div class="award-divider"></div>
       <p class="award-desc" id="awardDesc"></p>
 
@@ -1187,7 +1256,7 @@
        CUSTOM DATA CONFIG
        ===================================================================== */
     const CONFIG = {
-      // 1. Khushi ki 4 photos (GitHub repo me 1.jpg, 2.jpg, 3.jpg, 4.jpg)
+      // 1. Pooja ki 4 photos (GitHub repo me 1.jpg, 2.jpg, 3.jpg, 4.jpg)
       photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"],
       photoCaption: "Here's a little reminder of how pretty you are <3 😘",
 
@@ -1220,11 +1289,11 @@
         "lips",
         "your eyes"
       ],
-      jarAutoTexts: ["MY LOVE", "MY FAVOURITE", "KHUSHI <3", "EVERYTHING"],
+      jarAutoTexts: ["MY LOVE", "MY FAVOURITE", "POOJA <3", "EVERYTHING"],
 
       // 5. Award Certificate
       awardTitle: "BEST GIRLFRIEND AWARD",
-      awardName: "Khushi Patil",
+      awardName: "Pooja Gupta",
       awardMessage: "You are the most precious person i have ever had. I just wanna say thankyou for being into my life listening to all my rants and being there when i needed you the most. I love you darling"
     };
 
@@ -1352,7 +1421,7 @@
       const frame = document.createElement("div");
       frame.className = "photo-frame";
       frame.innerHTML = `
-        <img src="${src}" alt="Khushi Photo ${idx + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <img src="${src}" alt="Pooja Photo ${idx + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
         <div class="photo-fallback">Upload ${src} in GitHub repo</div>
       `;
       photoStrip.appendChild(frame);
